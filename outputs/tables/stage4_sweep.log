@@ -1,0 +1,27 @@
+collocation: 16 interior elements x 9 pts = 144 (outer ring masked, shared with Stage 5)
+
+  N=108  lambda=1e-06  validation wind RMSE 0.0373   (97s)
+  N=108  lambda=1e-05  validation wind RMSE 0.0372   (196s)
+  N=108  lambda=1e-04  validation wind RMSE 0.0392   (295s)
+  N=108  lambda=1e-03  validation wind RMSE 0.0816   (395s)
+  N=108  lambda=1e-02  validation wind RMSE 0.1410   (494s)
+  N=108  lambda=1e-01  validation wind RMSE 0.1438   (594s)
+  N=108  selected lambda 1e-05  test wind RMSE 0.0470  (plateau 2/6 within 5%)
+
+  N= 27  lambda=1e-06  validation wind RMSE 0.1085   (1809s)
+  N= 27  lambda=1e-05  validation wind RMSE 0.1089   (1906s)
+  N= 27  lambda=1e-04  validation wind RMSE 0.1758   (2002s)
+  N= 27  lambda=1e-03  validation wind RMSE 0.2998   (2099s)
+  N= 27  lambda=1e-02  validation wind RMSE 0.3502   (2195s)
+  N= 27  lambda=1e-01  validation wind RMSE 0.3668   (2288s)
+  N= 27  selected lambda 1e-06  test wind RMSE 0.1183  (plateau 2/6 within 5%)
+
+  N=  7  lambda=1e-06  validation wind RMSE 0.2897   (3445s)
+  N=  7  lambda=1e-05  validation wind RMSE 0.2859   (3538s)
+  N=  7  lambda=1e-04  validation wind RMSE 0.3683   (3631s)
+  N=  7  lambda=1e-03  validation wind RMSE 0.4286   (3724s)
+  N=  7  lambda=1e-02  validation wind RMSE 0.4851   (3817s)
+  N=  7  lambda=1e-01  validation wind RMSE 0.5071   (3911s)
+  N=  7  selected lambda 1e-05  test wind RMSE 0.3706  (plateau 2/6 within 5%)
+
+  results -> /home/nitir505/Ritin/ANU/outputs/tables/stage4_sweep.json

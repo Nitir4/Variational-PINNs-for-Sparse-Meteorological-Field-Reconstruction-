@@ -1,0 +1,368 @@
+{
+  "108": {
+    "mlp": 0.03247718908127498,
+    "rows": [
+      {
+        "constraint": "correct",
+        "family": "right coupling",
+        "floor": 0.061885071057064645,
+        "lam": "1e-06",
+        "gain": 0.5681222418760624,
+        "ci": [
+          -0.11677484711053338,
+          1.7889769685103023
+        ],
+        "significant": false,
+        "gain_fixed": -75.71805585046032
+      },
+      {
+        "constraint": "gamma = 0",
+        "family": "right coupling",
+        "floor": 0.12361540391914871,
+        "lam": "1e-06",
+        "gain": 0.677760547373064,
+        "ci": [
+          -0.008459772292800477,
+          1.870880792492539
+        ],
+        "significant": false,
+        "gain_fixed": -124.4599343435378
+      },
+      {
+        "constraint": "gamma = 0.5x",
+        "family": "right coupling",
+        "floor": 0.06764358564334061,
+        "lam": "1e-06",
+        "gain": 0.7073331954885465,
+        "ci": [
+          -0.0036945416850467303,
+          1.9637481344878978
+        ],
+        "significant": false,
+        "gain_fixed": -96.60611881373349
+      },
+      {
+        "constraint": "gamma = 2x",
+        "family": "right coupling",
+        "floor": 0.07937335938188243,
+        "lam": "1e-06",
+        "gain": 0.4652611927054257,
+        "ci": [
+          -0.03717222271733359,
+          1.333388550617209
+        ],
+        "significant": false,
+        "gain_fixed": -91.31231662929113
+      },
+      {
+        "constraint": "gamma = 3x",
+        "family": "right coupling",
+        "floor": 0.11874223664792252,
+        "lam": "1e-06",
+        "gain": 0.4023773127196857,
+        "ci": [
+          -0.006942530546175632,
+          1.0985371860583815
+        ],
+        "significant": false,
+        "gain_fixed": -214.79793461785502
+      },
+      {
+        "constraint": "no advection",
+        "family": "right coupling",
+        "floor": 0.06593583476235357,
+        "lam": "1e-06",
+        "gain": 0.0008405497631922185,
+        "ci": [
+          -0.27299720360941904,
+          0.2692189262593311
+        ],
+        "significant": false,
+        "gain_fixed": -22.260826087731612
+      },
+      {
+        "constraint": "no Coriolis",
+        "family": "wrong coupling",
+        "floor": 0.11108631519153982,
+        "lam": "1e-06",
+        "gain": 0.42621038233448233,
+        "ci": [
+          -0.09002455112243775,
+          1.276790986359001
+        ],
+        "significant": false,
+        "gain_fixed": -257.9484929529905
+      },
+      {
+        "constraint": "f sign flipped",
+        "family": "wrong coupling",
+        "floor": 0.19951374142745823,
+        "lam": "1e-06",
+        "gain": 0.3573312700280191,
+        "ci": [
+          -0.051351990874450144,
+          1.0248099856354975
+        ],
+        "significant": false,
+        "gain_fixed": -685.3684639500196
+      },
+      {
+        "constraint": "smoothness",
+        "family": "no coupling",
+        "floor": 0.21969407103589708,
+        "lam": "1e-06",
+        "gain": -0.000780756339254493,
+        "ci": [
+          -0.2696578579327808,
+          0.28113130888956095
+        ],
+        "significant": false,
+        "gain_fixed": -38.547535580729146
+      }
+    ]
+  },
+  "27": {
+    "mlp": 0.09651565187398159,
+    "rows": [
+      {
+        "constraint": "correct",
+        "family": "right coupling",
+        "floor": 0.061885071057064645,
+        "lam": "1e-06",
+        "gain": 0.546313971689816,
+        "ci": [
+          -0.13790549656761117,
+          1.2046947050073433
+        ],
+        "significant": false,
+        "gain_fixed": -156.30043430516173
+      },
+      {
+        "constraint": "gamma = 0",
+        "family": "right coupling",
+        "floor": 0.12361540391914871,
+        "lam": "1e-06",
+        "gain": 0.06801837164522213,
+        "ci": [
+          -1.2639487583854903,
+          1.158528890321717
+        ],
+        "significant": false,
+        "gain_fixed": -264.3047313255225
+      },
+      {
+        "constraint": "gamma = 0.5x",
+        "family": "right coupling",
+        "floor": 0.06764358564334061,
+        "lam": "1e-06",
+        "gain": 0.26304769705875103,
+        "ci": [
+          -0.7030990886941889,
+          1.1263535073491262
+        ],
+        "significant": false,
+        "gain_fixed": -190.52524095912972
+      },
+      {
+        "constraint": "gamma = 2x",
+        "family": "right coupling",
+        "floor": 0.07937335938188243,
+        "lam": "1e-06",
+        "gain": 0.7993524232840302,
+        "ci": [
+          0.4348156406452768,
+          1.2343882179586982
+        ],
+        "significant": true,
+        "gain_fixed": -239.1528430681202
+      },
+      {
+        "constraint": "gamma = 3x",
+        "family": "right coupling",
+        "floor": 0.11874223664792252,
+        "lam": "1e-06",
+        "gain": 0.7340560624528448,
+        "ci": [
+          0.13413434688597498,
+          1.320666477972342
+        ],
+        "significant": true,
+        "gain_fixed": -380.75192682198957
+      },
+      {
+        "constraint": "no advection",
+        "family": "right coupling",
+        "floor": 0.06593583476235357,
+        "lam": "1e-06",
+        "gain": 0.0006220223079205834,
+        "ci": [
+          -0.5917280472495371,
+          0.5222781392542284
+        ],
+        "significant": false,
+        "gain_fixed": -168.39942103784762
+      },
+      {
+        "constraint": "no Coriolis",
+        "family": "wrong coupling",
+        "floor": 0.11108631519153982,
+        "lam": "1e-06",
+        "gain": 0.46807108258970265,
+        "ci": [
+          -0.1871168963148458,
+          1.1305535494066745
+        ],
+        "significant": false,
+        "gain_fixed": -600.9923506274818
+      },
+      {
+        "constraint": "f sign flipped",
+        "family": "wrong coupling",
+        "floor": 0.19951374142745823,
+        "lam": "1e-06",
+        "gain": -1.9016939193527944,
+        "ci": [
+          -3.9379119041582484,
+          -0.2241052675674969
+        ],
+        "significant": true,
+        "gain_fixed": -942.0606182962309
+      },
+      {
+        "constraint": "smoothness",
+        "family": "no coupling",
+        "floor": 0.21969407103589708,
+        "lam": "1e-05",
+        "gain": 5.674067825235719,
+        "ci": [
+          2.7765544641651365,
+          9.800285537690588
+        ],
+        "significant": true,
+        "gain_fixed": -68.77049999733327
+      }
+    ]
+  },
+  "7": {
+    "mlp": 0.24184056158992326,
+    "rows": [
+      {
+        "constraint": "correct",
+        "family": "right coupling",
+        "floor": 0.061885071057064645,
+        "lam": "1e-06",
+        "gain": 0.006197023332004107,
+        "ci": [
+          -0.0053809614642003015,
+          0.018534592448736537
+        ],
+        "significant": false,
+        "gain_fixed": -2.7899274772929883
+      },
+      {
+        "constraint": "gamma = 0",
+        "family": "right coupling",
+        "floor": 0.12361540391914871,
+        "lam": "1e-06",
+        "gain": 0.011556498783465562,
+        "ci": [
+          0.0019982922234962307,
+          0.025558800155229003
+        ],
+        "significant": true,
+        "gain_fixed": -5.001679643560969
+      },
+      {
+        "constraint": "gamma = 0.5x",
+        "family": "right coupling",
+        "floor": 0.06764358564334061,
+        "lam": "1e-06",
+        "gain": 0.009445583867523815,
+        "ci": [
+          0.0012683713396275467,
+          0.02107066603636224
+        ],
+        "significant": true,
+        "gain_fixed": -2.8980411015737038
+      },
+      {
+        "constraint": "gamma = 2x",
+        "family": "right coupling",
+        "floor": 0.07937335938188243,
+        "lam": "1e-03",
+        "gain": -3.1201961791852852,
+        "ci": [
+          -11.620252889439817,
+          2.789381091889406
+        ],
+        "significant": false,
+        "gain_fixed": -3.1201961791852852
+      },
+      {
+        "constraint": "gamma = 3x",
+        "family": "right coupling",
+        "floor": 0.11874223664792252,
+        "lam": "1e-06",
+        "gain": -0.009788628638334157,
+        "ci": [
+          -0.03010804855807488,
+          0.005335399488296853
+        ],
+        "significant": false,
+        "gain_fixed": -3.824134187132904
+      },
+      {
+        "constraint": "no advection",
+        "family": "right coupling",
+        "floor": 0.06593583476235357,
+        "lam": "1e-06",
+        "gain": 0.008567875161502793,
+        "ci": [
+          0.0026832385072778474,
+          0.017820453156129325
+        ],
+        "significant": true,
+        "gain_fixed": 0.9162291645506266
+      },
+      {
+        "constraint": "no Coriolis",
+        "family": "wrong coupling",
+        "floor": 0.11108631519153982,
+        "lam": "1e-06",
+        "gain": 0.0070754210991102184,
+        "ci": [
+          -0.004716498528995786,
+          0.018797390670835773
+        ],
+        "significant": false,
+        "gain_fixed": -0.7323278676041298
+      },
+      {
+        "constraint": "f sign flipped",
+        "family": "wrong coupling",
+        "floor": 0.19951374142745823,
+        "lam": "1e-06",
+        "gain": 0.017639493147996496,
+        "ci": [
+          0.0010724719658300394,
+          0.03559515038456787
+        ],
+        "significant": true,
+        "gain_fixed": -31.642157213563397
+      },
+      {
+        "constraint": "smoothness",
+        "family": "no coupling",
+        "floor": 0.21969407103589708,
+        "lam": "1e-06",
+        "gain": 0.006876347773422727,
+        "ci": [
+          0.0014324478054574435,
+          0.013121800782292742
+        ],
+        "significant": true,
+        "gain_fixed": 3.1041934868488807
+      }
+    ]
+  }
+}

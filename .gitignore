@@ -1,0 +1,21 @@
+# Virtual environment
+.venv/
+
+# Data (raw)
+data/raw/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Sweep artifacts
+.sweep_pid
+
+# Proposal drafts
+proposal/
+
+# Backup files
+README.md.bak
+
+# LaTeX resume
+resume.tex

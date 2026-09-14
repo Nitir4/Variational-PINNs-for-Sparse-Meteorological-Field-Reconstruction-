@@ -1,0 +1,20 @@
+{
+  "gate4b_i_analytic": {
+    "rel_err": 0.0013132224181946594,
+    "tol": 0.002,
+    "rel_err_without_map_factor": 0.013733104719999787,
+    "pass": true
+  },
+  "gate4a_lambda_zero": {
+    "max_abs_diff": 0.0,
+    "tol": 1e-05,
+    "pass": true
+  },
+  "gate4b_ii_dense_fit": {
+    "correlation": 0.9950381095572679,
+    "rel_rms_diff": 0.10011483790673664,
+    "train_mse": 1.2367958333925344e-05,
+    "pass": true
+  },
+  "overall_pass": true
+}

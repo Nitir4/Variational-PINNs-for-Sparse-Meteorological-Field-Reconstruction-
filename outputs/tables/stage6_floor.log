@@ -1,0 +1,25 @@
+physics floor: dense fit of 28 snapshots (247 observations each) under each constraint
+
+  unconstrained dense fit (lambda = 0): wind RMSE 0.0061
+
+      constraint          family   lam=1e-02   lam=1e-01   lam=1e+00
+--------------------------------------------------------------------
+         correct  right coupling      0.0154      0.0340      0.0619
+       gamma = 0  right coupling      0.0177      0.0829      0.1236
+    gamma = 0.5x  right coupling      0.0155      0.0429      0.0676
+      gamma = 2x  right coupling      0.0160      0.0508      0.0794
+      gamma = 3x  right coupling      0.0154      0.0825      0.1187
+    no advection  right coupling      0.0098      0.0231      0.0659
+     no Coriolis  wrong coupling      0.0174      0.0757      0.1111
+  f sign flipped  wrong coupling      0.0219      0.1551      0.1995
+      smoothness     no coupling      0.0245      0.0702      0.2197
+--------------------------------------------------------------------
+  (2461s;  unconstrained baseline 0.0061)
+
+Gate 6
+  flipped-f floor 0.1995 vs correct 0.0619  (3.22x)   PASS
+  Spearman rank agreement, closure residual vs physics floor: 0.881
+    (they need not agree exactly -- where they differ the floor governs,
+     because it is in the units the y-axis is measured in)
+
+  results -> /home/nitir505/Ritin/ANU/outputs/tables/stage6_floor.json

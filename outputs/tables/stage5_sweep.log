@@ -1,0 +1,51 @@
+16 interior elements x 4 test functions x 9 Gauss pts = 144 collocation (shared with Stage 4)
+
+  averaged  N=108  lambda=1e-06  RMSE 0.0372   (223s)
+  averaged  N=108  lambda=1e-05  RMSE 0.0373   (446s)
+  averaged  N=108  lambda=1e-04  RMSE 0.0384   (694s)
+  averaged  N=108  lambda=1e-03  RMSE 0.0887   (1007s)
+  averaged  N=108  lambda=1e-02  RMSE 0.1162   (1215s)
+  averaged  N=108  lambda=1e-01  RMSE 0.1263   (1412s)
+  averaged  N=108  best 1e-06 -> 0.0372   plateau 3/6
+
+  averaged  N= 27  lambda=1e-06  RMSE 0.1089   (1610s)
+  averaged  N= 27  lambda=1e-05  RMSE 0.1101   (1807s)
+  averaged  N= 27  lambda=1e-04  RMSE 0.1925   (2003s)
+  averaged  N= 27  lambda=1e-03  RMSE 0.2833   (2202s)
+  averaged  N= 27  lambda=1e-02  RMSE 0.3111   (2405s)
+  averaged  N= 27  lambda=1e-01  RMSE 0.3302   (2607s)
+  averaged  N= 27  best 1e-06 -> 0.1089   plateau 2/6
+
+  averaged  N=  7  lambda=1e-06  RMSE 0.2948   (2816s)
+  averaged  N=  7  lambda=1e-05  RMSE 0.2960   (3021s)
+  averaged  N=  7  lambda=1e-04  RMSE 0.3797   (3223s)
+  averaged  N=  7  lambda=1e-03  RMSE 0.4206   (3436s)
+  averaged  N=  7  lambda=1e-02  RMSE 0.4363   (3654s)
+  averaged  N=  7  lambda=1e-01  RMSE 0.4442   (3788s)
+  averaged  N=  7  best 1e-06 -> 0.2948   plateau 2/6
+
+  weak      N=108  lambda=1e-06  RMSE 0.0371   (3885s)
+  weak      N=108  lambda=1e-05  RMSE 0.0372   (4027s)
+  weak      N=108  lambda=1e-04  RMSE 0.0371   (4251s)
+  weak      N=108  lambda=1e-03  RMSE 0.0488   (4561s)
+  weak      N=108  lambda=1e-02  RMSE 0.0680   (4731s)
+  weak      N=108  lambda=1e-01  RMSE 0.0737   (4903s)
+  weak      N=108  best 1e-06 -> 0.0371   plateau 3/6
+
+  weak      N= 27  lambda=1e-06  RMSE 0.1090   (5064s)
+  weak      N= 27  lambda=1e-05  RMSE 0.1081   (5224s)
+  weak      N= 27  lambda=1e-04  RMSE 0.1183   (5385s)
+  weak      N= 27  lambda=1e-03  RMSE 0.2085   (5547s)
+  weak      N= 27  lambda=1e-02  RMSE 0.2585   (5708s)
+  weak      N= 27  lambda=1e-01  RMSE 0.2615   (5870s)
+  weak      N= 27  best 1e-05 -> 0.1081   plateau 2/6
+
+  weak      N=  7  lambda=1e-06  RMSE 0.3162   (6024s)
+  weak      N=  7  lambda=1e-05  RMSE 0.2798   (6179s)
+  weak      N=  7  lambda=1e-04  RMSE 0.3183   (6334s)
+  weak      N=  7  lambda=1e-03  RMSE 0.3928   (6488s)
+  weak      N=  7  lambda=1e-02  RMSE 0.4179   (6618s)
+  weak      N=  7  lambda=1e-01  RMSE 0.4473   (6690s)
+  weak      N=  7  best 1e-05 -> 0.2798   plateau 1/6
+
+  results -> /home/nitir505/Ritin/ANU/outputs/tables/stage5_sweep.json

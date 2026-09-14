@@ -1,0 +1,33 @@
+power pilot: N=27, 20 realisations x 28 snapshots x 2 seeds
+
+  MLP   seed 0: mean 0.0936   (131s)
+  MLP   seed 1: mean 0.0943   (261s)
+  PINN  seed 0: mean 0.0940   (1534s)
+  PINN  seed 1: mean 0.0942   (2651s)
+
+variance decomposition of the wind RMSE (MLP)
+  across realisations  1.041e-04   (  2.1% of total)
+  across snapshots     4.331e-03   ( 88.5% of total)
+  across seeds         1.445e-07   (  0.0% of total)
+  -> the dominant axis is the one to replicate; seeds are not it
+
+paired vs unpaired comparison (PINN - MLP)
+  mean difference        +0.00013
+  SD across realisations, unpaired 0.01463
+                           paired 0.00095   (15.3x tighter)
+
+95% CI on the mean paired difference
+  cluster-bootstrap over snapshots     [-0.00104, +0.00200]
+  bootstrap over realisations          [-0.00028, +0.00052]
+  -> report the wider one; here that is snapshots
+
+power (paired, two-sided, alpha = 0.05, 80%)
+  n =  5 realisations  -> minimum detectable effect 0.00119  (1.27% of baseline)
+  n = 10 realisations  -> minimum detectable effect 0.00084  (0.90% of baseline)
+  n = 20 realisations  -> minimum detectable effect 0.00060  (0.64% of baseline)
+  n = 40 realisations  -> minimum detectable effect 0.00042  (0.45% of baseline)
+  to detect a 1% effect  -> n = 9 realisations
+  to detect a 2% effect  -> n = 3 realisations
+  to detect a 5% effect  -> n = 1 realisations
+
+  results -> /home/nitir505/Ritin/ANU/outputs/tables/stage7_pilot.json

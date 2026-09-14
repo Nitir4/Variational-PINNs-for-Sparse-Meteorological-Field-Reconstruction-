@@ -1,0 +1,24 @@
+{
+  "grid_points": 247,
+  "elements": "6x6",
+  "elements_kept": 16,
+  "strip_masked": 1,
+  "physics_imposed_fraction": 0.43724696356275305,
+  "densities": {
+    "108": {
+      "interior_fraction": 0.6963562753036437,
+      "exterior_fraction": 0.30364372469635625,
+      "exterior_with_physics_imposed": 0.0
+    },
+    "27": {
+      "interior_fraction": 0.564102564102564,
+      "exterior_fraction": 0.4358974358974359,
+      "exterior_with_physics_imposed": 0.07286972286972287
+    },
+    "7": {
+      "interior_fraction": 0.2172739541160594,
+      "exterior_fraction": 0.7827260458839406,
+      "exterior_with_physics_imposed": 0.3221185595521833
+    }
+  }
+}

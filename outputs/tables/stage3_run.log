@@ -1,0 +1,44 @@
+Stage 3 -- 108 stations, 247-point grid, 40 snapshots (12 validation / 28 test)
+densities [108, 54, 27, 14, 7], 20 realisations, seeds [0, 1, 2]
+
+
+  MLP N=108  weight_decay selected on validation snapshots: 0
+  MLP N= 54  weight_decay selected on validation snapshots: 0
+  MLP N= 27  weight_decay selected on validation snapshots: 0
+  MLP N= 14  weight_decay selected on validation snapshots: 0
+  MLP N=  7  weight_decay selected on validation snapshots: 1e-05
+
+vector wind RMSE (non-dimensional; x U0 = 7.97 m/s for m/s)
+
+                 wind_all  wind_interior  wind_exterior  phi_all
+method  density                                                 
+IDW     7          0.3515         0.2009         0.3864   0.4205
+        14         0.2892         0.1723         0.3470   0.3502
+        27         0.2335         0.1579         0.3026   0.2814
+        54         0.2009         0.1354         0.2829   0.2440
+        108        0.1809         0.1170         0.2763   0.2225
+MLP     7          0.2750         0.1650         0.2999   0.1784
+        14         0.1989         0.1059         0.2409   0.1379
+        27         0.1165         0.0749         0.1529   0.0647
+        54         0.0703         0.0403         0.1042   0.0290
+        108        0.0442         0.0231         0.0720   0.0161
+kriging 7          0.2648         0.1454         0.2916   0.1283
+        14         0.1846         0.1026         0.2233   0.0695
+        27         0.1182         0.0738         0.1563   0.0374
+        54         0.0730         0.0427         0.1075   0.0190
+        108        0.0460         0.0242         0.0750   0.0123
+
+Gate 3
+  3b  error grows monotonically as observations are removed   PASS
+        IDW      N=108:0.181  N=54:0.201  N=27:0.233  N=14:0.289  N=7:0.351
+        MLP      N=108:0.044  N=54:0.070  N=27:0.117  N=14:0.199  N=7:0.275
+        kriging  N=108:0.046  N=54:0.073  N=27:0.118  N=14:0.185  N=7:0.265
+  3c  kriging beats IDW at every density                      PASS
+  3d  interior error below exterior                           PASS
+        IDW      interior 0.157   exterior 0.319   ratio 2.04x
+        MLP      interior 0.082   exterior 0.174   ratio 2.13x
+        kriging  interior 0.078   exterior 0.171   ratio 2.20x
+
+  results -> /home/nitir505/Ritin/ANU/outputs/tables/stage3_baselines.csv
+
+GATE 3 PASSED

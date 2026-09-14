@@ -1,0 +1,58 @@
+{
+  "gate0a_gradient_operator": {
+    "rel_err_dx": 3.1730950549230446e-06,
+    "rel_err_dy": 3.173095097161999e-06,
+    "tol": 1e-05,
+    "pass": true
+  },
+  "gate0b_cyclonic_sign": {
+    "fraction_ccw": 1.0,
+    "pass": true
+  },
+  "gate0c_ekman_fit": {
+    "c_measured": 0.30167794459495834,
+    "alpha_deg": 38.07060086521112,
+    "r2": 0.7451866855437671,
+    "alpha_expected": [
+      20.0,
+      45.0
+    ],
+    "r2_min": 0.6,
+    "implied_E_tilde_gamma_over_f": 0.7832719117924113,
+    "pass": true
+  },
+  "gate0d_drag_law": {
+    "c_predicted": 0.4093858411685882,
+    "alpha_predicted_deg": 30.076182335156233,
+    "z0_median_m": 0.21933001279830933,
+    "ustar_median_ms": 0.36658649146556854,
+    "blh_median_m": 793.3982543945312,
+    "c_ratio_measured_over_predicted": 0.7369037085743398,
+    "expected_ratio": [
+      0.5,
+      1.3
+    ],
+    "pass": true
+  },
+  "stage0_diagnostics": {
+    "domain_km": {
+      "x": 374.77381438065015,
+      "y": 333.5967703456375
+    },
+    "L0_m": 187386.9071903251,
+    "grid": {
+      "n_lat": 13,
+      "n_lon": 19,
+      "n_points": 247
+    },
+    "f0_per_s": 9.663803185789405e-05,
+    "f_fractional_variation": 0.059175315448941716,
+    "max_map_scale_error": 0.023502082541393188,
+    "U0_median_speed_ms": 5.215396944202652,
+    "rossby_number": 0.28800501389009486,
+    "P0_empirical_pa": 199.1632559555514,
+    "P0_scale_rho_f_U_L_pa": 115.69398402061626,
+    "P0_ratio": 1.7214659659404694
+  },
+  "overall_pass": true
+}

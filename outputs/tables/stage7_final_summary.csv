@@ -1,0 +1,109 @@
+density,constraint,family,physics_floor,channel,mlp_baseline,gain_pct,ci_lo,ci_hi,significant,selected_lambda,gain_pct_at_lambda_1e-3,ci_lo_at_1e-3,ci_hi_at_1e-3,significant_at_1e-3
+108,correct,right coupling,0.0619,wind_all,0.03239,0.752,-0.183,2.483,0,1e-06,-71.89,-130.30,-26.13,1
+108,correct,right coupling,0.0619,wind_interior,0.01716,1.859,-0.095,5.560,0,1e-06,-141.03,-254.84,-50.19,1
+108,correct,right coupling,0.0619,wind_exterior,0.05231,0.451,-0.306,1.754,0,1e-06,-45.82,-80.50,-17.82,1
+108,correct,right coupling,0.0619,phi,0.01360,-0.817,-2.626,0.202,0,1e-06,-120.91,-202.29,-56.53,1
+108,gamma = 0,right coupling,0.1236,wind_all,0.03239,0.867,-0.092,2.521,0,1e-06,-126.43,-207.92,-57.20,1
+108,gamma = 0,right coupling,0.1236,wind_interior,0.01716,2.106,-0.090,6.148,0,1e-06,-234.64,-389.54,-103.10,1
+108,gamma = 0,right coupling,0.1236,wind_exterior,0.05231,0.542,-0.115,1.615,0,1e-06,-85.12,-138.70,-39.16,1
+108,gamma = 0,right coupling,0.1236,phi,0.01360,-1.042,-3.012,0.028,0,1e-06,-186.33,-267.72,-118.03,1
+108,gamma = 0.5x,right coupling,0.0676,wind_all,0.03239,0.889,-0.082,2.596,0,1e-06,-97.32,-166.71,-40.30,1
+108,gamma = 0.5x,right coupling,0.0676,wind_interior,0.01716,2.088,0.018,5.861,1,1e-06,-175.78,-306.03,-68.46,1
+108,gamma = 0.5x,right coupling,0.0676,wind_exterior,0.05231,0.573,-0.142,1.791,0,1e-06,-68.94,-117.70,-28.34,1
+108,gamma = 0.5x,right coupling,0.0676,phi,0.01360,-1.132,-3.496,0.157,0,1e-06,-140.28,-218.99,-76.76,1
+108,gamma = 2x,right coupling,0.0794,wind_all,0.03239,0.583,-0.103,1.802,0,1e-06,-92.07,-146.92,-45.88,1
+108,gamma = 2x,right coupling,0.0794,wind_interior,0.01716,1.583,-0.087,4.708,0,1e-06,-186.73,-294.54,-94.39,1
+108,gamma = 2x,right coupling,0.0794,wind_exterior,0.05231,0.320,-0.132,1.068,0,1e-06,-55.98,-90.01,-27.41,1
+108,gamma = 2x,right coupling,0.0794,phi,0.01360,-1.066,-3.113,0.080,0,1e-06,-147.42,-214.83,-91.87,1
+108,gamma = 3x,right coupling,0.1187,wind_all,0.03239,0.512,-0.047,1.493,0,1e-06,-217.68,-293.09,-144.47,1
+108,gamma = 3x,right coupling,0.1187,wind_interior,0.01716,1.428,-0.003,4.080,0,1e-06,-437.27,-583.40,-296.19,1
+108,gamma = 3x,right coupling,0.1187,wind_exterior,0.05231,0.266,-0.094,0.822,0,1e-06,-127.16,-173.75,-83.20,1
+108,gamma = 3x,right coupling,0.1187,phi,0.01360,-0.768,-2.794,0.483,0,1e-06,-280.11,-355.57,-211.76,1
+108,no advection,right coupling,0.0659,wind_all,0.03239,-0.065,-0.425,0.303,0,1e-06,-21.75,-40.08,-6.75,1
+108,no advection,right coupling,0.0659,wind_interior,0.01716,0.114,-0.227,0.592,0,1e-06,-44.62,-83.68,-13.06,1
+108,no advection,right coupling,0.0659,wind_exterior,0.05231,-0.116,-0.524,0.248,0,1e-06,-13.63,-24.79,-5.15,1
+108,no advection,right coupling,0.0659,phi,0.01360,0.103,-0.024,0.244,0,1e-06,-72.47,-101.83,-46.40,1
+108,no Coriolis,wrong coupling,0.1111,wind_all,0.03239,0.584,-0.076,1.759,0,1e-06,-262.86,-368.82,-168.81,1
+108,no Coriolis,wrong coupling,0.1111,wind_interior,0.01716,1.581,-0.057,4.652,0,1e-06,-514.94,-714.47,-328.32,1
+108,no Coriolis,wrong coupling,0.1111,wind_exterior,0.05231,0.323,-0.105,1.017,0,1e-06,-163.11,-233.13,-102.69,1
+108,no Coriolis,wrong coupling,0.1111,phi,0.01360,-0.618,-2.282,0.364,0,1e-06,-380.21,-485.88,-281.67,1
+108,f sign flipped,wrong coupling,0.1995,wind_all,0.03239,0.326,-0.188,1.223,0,1e-06,-704.86,-870.29,-545.99,1
+108,f sign flipped,wrong coupling,0.1995,wind_interior,0.01716,1.038,-0.269,3.489,0,1e-06,-1423.00,-1724.81,-1117.34,1
+108,f sign flipped,wrong coupling,0.1995,wind_exterior,0.05231,0.143,-0.197,0.651,0,1e-06,-384.88,-491.41,-287.08,1
+108,f sign flipped,wrong coupling,0.1995,phi,0.01360,-0.302,-1.506,0.440,0,1e-06,-846.18,-999.47,-689.63,1
+108,smoothness,no coupling,0.2197,wind_all,0.03239,-0.125,-0.437,0.190,0,1e-06,-43.55,-78.13,-17.79,1
+108,smoothness,no coupling,0.2197,wind_interior,0.01716,0.352,-0.146,1.186,0,1e-06,-93.46,-165.51,-38.65,1
+108,smoothness,no coupling,0.2197,wind_exterior,0.05231,-0.260,-0.584,0.011,0,1e-06,-26.71,-46.29,-10.77,1
+108,smoothness,no coupling,0.2197,phi,0.01360,-0.329,-0.986,0.112,0,1e-06,-124.68,-216.08,-51.45,1
+27,correct,right coupling,0.0619,wind_all,0.09870,0.464,-0.445,1.334,0,1e-06,-146.77,-194.42,-104.06,1
+27,correct,right coupling,0.0619,wind_interior,0.06334,1.241,-0.825,4.078,0,1e-06,-238.24,-310.13,-170.91,1
+27,correct,right coupling,0.0619,wind_exterior,0.12663,-0.181,-1.395,0.936,0,1e-06,-111.24,-150.20,-78.23,1
+27,correct,right coupling,0.0619,phi,0.05510,2.830,0.351,5.517,1,1e-06,-59.60,-90.85,-31.99,1
+27,gamma = 0,right coupling,0.1236,wind_all,0.09870,-0.290,-2.131,1.132,0,1e-06,-253.00,-304.12,-201.22,1
+27,gamma = 0,right coupling,0.1236,wind_interior,0.06334,0.065,-3.296,3.080,0,1e-06,-395.73,-483.79,-315.55,1
+27,gamma = 0,right coupling,0.1236,wind_exterior,0.12663,-0.759,-2.680,0.991,0,1e-06,-197.12,-234.60,-159.06,1
+27,gamma = 0,right coupling,0.1236,phi,0.05510,1.322,-1.803,4.554,0,1e-06,-100.45,-130.78,-73.72,1
+27,gamma = 0.5x,right coupling,0.0676,wind_all,0.09870,0.069,-1.194,1.186,0,1e-06,-182.81,-231.97,-139.30,1
+27,gamma = 0.5x,right coupling,0.0676,wind_interior,0.06334,0.716,-1.874,3.690,0,1e-06,-291.48,-370.60,-218.51,1
+27,gamma = 0.5x,right coupling,0.0676,wind_exterior,0.12663,-0.514,-2.017,0.822,0,1e-06,-140.27,-177.83,-106.50,1
+27,gamma = 0.5x,right coupling,0.0676,phi,0.05510,2.171,-0.485,5.026,0,1e-06,-78.59,-111.49,-50.57,1
+27,gamma = 2x,right coupling,0.0794,wind_all,0.09870,0.843,0.414,1.384,1,1e-06,-225.32,-269.17,-182.60,1
+27,gamma = 2x,right coupling,0.0794,wind_interior,0.06334,2.015,0.584,4.470,1,1e-06,-373.81,-441.12,-306.30,1
+27,gamma = 2x,right coupling,0.0794,wind_exterior,0.12663,0.029,-0.896,0.751,0,1e-06,-166.10,-204.90,-129.79,1
+27,gamma = 2x,right coupling,0.0794,phi,0.05510,3.541,1.129,6.237,1,1e-06,-83.45,-111.62,-57.26,1
+27,gamma = 3x,right coupling,0.1187,wind_all,0.09870,0.810,0.038,1.561,1,1e-06,-360.33,-412.19,-309.98,1
+27,gamma = 3x,right coupling,0.1187,wind_interior,0.06334,2.219,0.563,4.680,1,1e-06,-593.72,-669.83,-521.04,1
+27,gamma = 3x,right coupling,0.1187,wind_exterior,0.12663,-0.107,-1.256,0.833,0,1e-06,-266.38,-313.70,-221.22,1
+27,gamma = 3x,right coupling,0.1187,phi,0.05510,3.470,0.883,6.372,1,1e-06,-141.82,-167.36,-116.91,1
+27,no advection,right coupling,0.0659,wind_all,0.09870,-0.018,-0.808,0.661,0,1e-06,-161.00,-207.38,-116.37,1
+27,no advection,right coupling,0.0659,wind_interior,0.06334,0.185,-1.505,1.402,0,1e-06,-321.94,-410.02,-235.50,1
+27,no advection,right coupling,0.0659,wind_exterior,0.12663,-0.005,-0.909,0.743,0,1e-06,-86.45,-113.14,-61.48,1
+27,no advection,right coupling,0.0659,phi,0.05510,6.137,1.847,12.368,1,1e-06,-9.32,-24.55,3.35,0
+27,no Coriolis,wrong coupling,0.1111,wind_all,0.09870,0.306,-0.403,1.059,0,1e-06,-576.68,-655.27,-494.68,1
+27,no Coriolis,wrong coupling,0.1111,wind_interior,0.06334,1.415,0.386,2.581,1,1e-06,-867.25,-980.87,-751.32,1
+27,no Coriolis,wrong coupling,0.1111,wind_exterior,0.12663,-0.350,-1.091,0.318,0,1e-06,-468.29,-537.42,-396.16,1
+27,no Coriolis,wrong coupling,0.1111,phi,0.05510,2.439,-0.251,5.814,0,1e-06,-350.95,-431.69,-276.43,1
+27,f sign flipped,wrong coupling,0.1995,wind_all,0.09870,-2.797,-5.323,-0.723,1,1e-06,-922.08,-1045.50,-794.28,1
+27,f sign flipped,wrong coupling,0.1995,wind_interior,0.06334,-2.101,-5.418,0.563,0,1e-06,-1412.44,-1580.46,-1233.18,1
+27,f sign flipped,wrong coupling,0.1995,wind_exterior,0.12663,-3.162,-5.797,-1.042,1,1e-06,-726.27,-839.68,-606.94,1
+27,f sign flipped,wrong coupling,0.1995,phi,0.05510,-0.558,-4.988,4.456,0,1e-06,-659.41,-803.46,-514.77,1
+27,smoothness,no coupling,0.2197,wind_all,0.09870,5.748,1.912,11.499,1,1e-05,-74.23,-100.05,-51.18,1
+27,smoothness,no coupling,0.2197,wind_interior,0.06334,9.286,4.513,15.240,1,1e-05,-101.16,-140.16,-68.10,1
+27,smoothness,no coupling,0.2197,wind_exterior,0.12663,4.693,0.823,10.768,1,1e-05,-65.81,-88.55,-44.38,1
+27,smoothness,no coupling,0.2197,phi,0.05510,2.944,-1.290,7.817,0,1e-05,-258.58,-328.80,-192.32,1
+7,correct,right coupling,0.0619,wind_all,0.23918,-0.004,-0.015,0.003,0,1e-06,-5.10,-15.43,1.86,0
+7,correct,right coupling,0.0619,wind_interior,0.10259,-0.003,-0.012,0.003,0,1e-06,-7.73,-25.84,3.33,0
+7,correct,right coupling,0.0619,wind_exterior,0.25771,-0.006,-0.021,0.003,0,1e-06,-5.34,-16.07,1.70,0
+7,correct,right coupling,0.0619,phi,0.15171,0.042,0.001,0.116,1,1e-06,10.24,4.53,17.41,1
+7,gamma = 0,right coupling,0.1236,wind_all,0.23918,0.008,0.002,0.016,1,1e-06,-7.45,-18.83,-0.06,1
+7,gamma = 0,right coupling,0.1236,wind_interior,0.10259,0.004,-0.001,0.009,0,1e-06,-11.41,-31.21,1.90,0
+7,gamma = 0,right coupling,0.1236,wind_exterior,0.25771,0.008,0.002,0.017,1,1e-06,-7.70,-18.73,-0.47,1
+7,gamma = 0,right coupling,0.1236,phi,0.15171,0.046,0.001,0.125,1,1e-06,2.39,-3.49,9.26,0
+7,gamma = 0.5x,right coupling,0.0676,wind_all,0.23918,0.003,-0.003,0.009,0,1e-06,-5.04,-16.71,2.57,0
+7,gamma = 0.5x,right coupling,0.0676,wind_interior,0.10259,0.000,-0.005,0.006,0,1e-06,-7.54,-25.07,3.39,0
+7,gamma = 0.5x,right coupling,0.0676,wind_exterior,0.25771,0.003,-0.005,0.010,0,1e-06,-5.26,-16.56,2.47,0
+7,gamma = 0.5x,right coupling,0.0676,phi,0.15171,0.042,0.002,0.117,1,1e-06,7.14,1.39,14.30,1
+7,gamma = 2x,right coupling,0.0794,wind_all,0.23918,-6.655,-18.821,1.294,0,1e-03,-6.66,-18.43,1.10,0
+7,gamma = 2x,right coupling,0.0794,wind_interior,0.10259,-6.512,-23.952,4.147,0,1e-03,-6.51,-23.85,3.99,0
+7,gamma = 2x,right coupling,0.0794,wind_exterior,0.25771,-7.026,-19.412,0.955,0,1e-03,-7.03,-19.02,0.95,0
+7,gamma = 2x,right coupling,0.0794,phi,0.15171,12.701,6.211,20.739,1,1e-03,12.70,6.09,20.62,1
+7,gamma = 3x,right coupling,0.1187,wind_all,0.23918,-0.018,-0.044,0.001,0,1e-06,-6.78,-20.00,1.80,0
+7,gamma = 3x,right coupling,0.1187,wind_interior,0.10259,-0.015,-0.038,0.001,0,1e-06,-6.74,-24.05,3.84,0
+7,gamma = 3x,right coupling,0.1187,wind_exterior,0.25771,-0.022,-0.058,0.001,0,1e-06,-7.03,-20.47,1.87,0
+7,gamma = 3x,right coupling,0.1187,phi,0.15171,0.041,0.001,0.106,1,1e-06,6.88,-1.67,15.82,0
+7,no advection,right coupling,0.0659,wind_all,0.23918,0.005,0.002,0.009,1,1e-06,0.93,-1.62,3.87,0
+7,no advection,right coupling,0.0659,wind_interior,0.10259,0.002,-0.002,0.006,0,1e-06,-0.96,-3.92,1.32,0
+7,no advection,right coupling,0.0659,wind_exterior,0.25771,0.006,0.002,0.011,1,1e-06,0.90,-1.84,3.99,0
+7,no advection,right coupling,0.0659,phi,0.15171,0.031,0.008,0.073,1,1e-06,18.62,7.39,34.71,1
+7,no Coriolis,wrong coupling,0.1111,wind_all,0.23918,-0.002,-0.015,0.009,0,1e-06,-2.44,-9.82,4.08,0
+7,no Coriolis,wrong coupling,0.1111,wind_interior,0.10259,-0.004,-0.015,0.004,0,1e-06,-2.06,-11.03,5.12,0
+7,no Coriolis,wrong coupling,0.1111,wind_exterior,0.25771,-0.004,-0.019,0.009,0,1e-06,-2.99,-10.58,3.93,0
+7,no Coriolis,wrong coupling,0.1111,phi,0.15171,-0.001,-0.044,0.060,0,1e-06,-25.01,-37.88,-12.11,1
+7,f sign flipped,wrong coupling,0.1995,wind_all,0.23918,0.014,-0.003,0.032,0,1e-06,-39.38,-69.83,-12.86,1
+7,f sign flipped,wrong coupling,0.1995,wind_interior,0.10259,-0.007,-0.024,0.006,0,1e-06,-40.68,-76.61,-11.85,1
+7,f sign flipped,wrong coupling,0.1995,wind_exterior,0.25771,0.015,-0.005,0.036,0,1e-06,-39.87,-72.40,-12.88,1
+7,f sign flipped,wrong coupling,0.1995,phi,0.15171,-0.041,-0.101,0.008,0,1e-06,-105.39,-149.39,-66.04,1
+7,smoothness,no coupling,0.2197,wind_all,0.23918,0.007,-0.000,0.015,0,1e-06,3.29,0.58,6.41,1
+7,smoothness,no coupling,0.2197,wind_interior,0.10259,0.002,-0.001,0.005,0,1e-06,-0.28,-5.91,3.88,0
+7,smoothness,no coupling,0.2197,wind_exterior,0.25771,0.007,-0.000,0.016,0,1e-06,3.10,0.41,6.13,1
+7,smoothness,no coupling,0.2197,phi,0.15171,-0.007,-0.017,0.002,0,1e-06,-6.44,-12.99,0.81,0
