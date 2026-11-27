@@ -1,39 +1,36 @@
 # Variational PINNs for Sparse Meteorological Field Reconstruction
 
-A controlled OSSE asking when imposing *imperfect* physics helps sparse
-reconstruction of atmospheric wind and pressure fields, and how the benefit depends
-on the validity of the imposed constraint.
-
-Every stage is complete. Methodology was frozen at v5.1 before any code was written;
-where the data later overturned a pre-registered rule, both the rule and the reason it
-was overturned are recorded below rather than quietly edited away.
+A controlled reconstruction experiment asking when an approximate momentum-balance
+penalty helps interpolate sparse atmospheric fields. The final experiment uses
+925 hPa ERA5 wind and geopotential over central Iowa. Each sampled location supplies
+both wind components and geopotential, bilinearly interpolated from ERA5 at GHCNh
+station coordinates. The gridded ERA5 fields provide the evaluation reference.
 
 ## The result
 
-**Imposing physics helps the field the constraint *couples to*, not the field it is
-fitted on — and the benefit separates by family exactly where the data is thinnest.**
+At 27 sites, the nominal momentum penalty reduced geopotential anomaly RMSE by
+**2.8%** relative to the matched joint MLP. Smoothness reduced it by **2.9%**, and
+ordinary kriging had substantially lower error on the same dates and layouts. For
+interior wind, smoothness reduced error by **9.3%** relative to the MLP.
 
-At 925 hPa over central Iowa, with 28 held-out synoptic snapshots and a
-capacity-matched joint MLP as the baseline:
+At seven sites, the variant without horizontal advection reduced geopotential
+anomaly RMSE by **18.6%** relative to the MLP at a fixed penalty weight
+(`lambda = 1e-3`). An exploratory comparison with ordinary kriging found a
+**13.1%** reduction in the same setting. Wind-based validation selected a much
+smaller penalty for this variant and yielded essentially the same error as the
+MLP. The fixed-weight result motivates a targeted test on new dates.
 
-| | wind (directly observed) | geopotential (must be inferred) |
-|---|---|---|
-| **N=27, tuned λ** | generic smoothness **+9.3%** dominates; correct physics +1.2% does not clear zero | four physics constraints clear zero (correct **+2.8%**); smoothness +2.9% does not |
-| **N=7, matched λ = 1e-3** | nothing clears zero except flipped-`f` doing harm | **four of five right-coupling arms +7 to +19%, all significant; both wrong-coupling arms −25% and −105%; no coupling null** |
+The experiment evaluates interpolation with simulated, co-located measurements of
+all three fields. It leaves wind-only recovery, performance on real observations,
+and transfer to other regions or seasons open. The main comparison uses 28
+snapshots excluded from final penalty-weight selection. The drag coefficient and
+scales were estimated on all 40 snapshots, and the power pilot reused the 28
+evaluation snapshots.
 
-The mechanism is the one the v5.1 review pre-registered as H2-alt, before any code
-existed: *the constraint supplies cross-variable information that no univariate method
-has.* Wind is observed, so smoothing what you already have is strong. Geopotential has
-to be inferred from wind, and only a constraint coupling `grad(Phi)` to the velocity
-field can do that — a smoothness prior has no cross-variable channel at all.
+![Reconstruction error relative to the joint MLP across penalties and site counts](outputs/figures/stage7_money_plot.png)
 
-At N=7 and a matched weight the three constraint families separate completely and in
-the predicted order, which is the project's cleanest dose–response: skill gain on
-geopotential against physics floor gives Spearman **−0.78 (p = 0.013)**.
-
-![money plot](outputs/figures/stage7_money_plot.png)
-
-Full numbers: `outputs/tables/stage7_final_summary.csv`.
+[Saved results](outputs/tables/stage7_final_summary.csv) ·
+[Direct kriging comparison and scope](#classical-baseline-on-the-same-cases)
 
 ## Status
 
@@ -112,8 +109,10 @@ points and kept only wind, so it cannot see the field dependence. `stage7_analys
 is its matching analysis. Both are retained because the pre-hull numbers are quoted in
 the corrections log at the end of this file.
 
-A CUDA device is used when available (`vpinn.nets.device`). The whole pipeline is
-about 3.5 GPU-hours, almost all of it Stage 6.
+The neural runs require CUDA (`vpinn.nets.device` raises if it is unavailable).
+The recorded pipeline took about 3.5 GPU-hours, mostly in Stage 6. The two Stage 7
+plotting scripts can regenerate their figures directly from the committed
+results without training models.
 
 ## Layout
 
@@ -141,8 +140,8 @@ Key outputs:
 |---|---|
 | `outputs/tables/stage7_final_summary.csv` | every gain, CI and significance flag, tidy |
 | `outputs/tables/stage7_final.json` | the same plus the matched-λ and all-40 readings |
-| `outputs/tables/stage2_final.json` | the closure atlas — the measured validity axis |
-| `outputs/tables/stage6_floor.json` | the physics floor of each constraint, in field units |
+| `outputs/tables/stage2_final.json` | the reduced momentum balance residuals |
+| `outputs/tables/stage6_floor.json` | dense-fit wind RMSE at each penalty weight |
 | `outputs/tables/stage7_pilot.json` | variance decomposition and minimum detectable effect |
 | `outputs/tables/stage7_confound.json` | interior/exterior vs where physics is imposed |
 | `outputs/figures/stage7_money_plot.png` | validity vs skill, both fields, three densities |
@@ -484,21 +483,17 @@ legitimate positive result.
 | 27 | 1e-6 (grid edge) | 0.1183 | **0.1165** | 0.1182 |
 | 7 | 1e-5 | **0.3706** | 0.2750 | **0.2648** |
 
-**Imposing the correct physics does not improve reconstruction at any density
-tested, and error rises monotonically with lambda at every one of them.** The best
-lambda sits at or beside the smallest value in the grid throughout, so no beneficial
-physics weight was found anywhere. At N=7 it is actively harmful: 0.3706 against the
-MLP's 0.2750, **35% worse** — outcome E, at the *tuned* lambda rather than only at
-large lambda.
+**In this strong-form wind experiment, the nominal penalty yielded higher
+evaluation error than the joint MLP at all three densities.** Validation error
+generally rose after the first two weights. At N=7 the selected model scored
+0.3706 against the MLP's 0.2750, a **35% increase** in wind RMSE.
 
 **But that N=7 number also exposes a flaw in the selection protocol.** lambda = 1e-5
-was chosen over 1e-6 on a validation gap of 1.3%, and the pilot (Stage 7) says a
-12-snapshot validation split can only resolve about 3.9%. The selection was made on
-noise, and it cost 35% on test. Hyperparameter selection needs its own power check,
-not just the final comparison — a point the frozen plan does not make and should.
-The fix is cheap: prefer the smaller lambda when the validation gap is inside the
-resolvable margin, which is the conservative choice for a constraint known to carry
-a 30% floor.
+was chosen over 1e-6 on a validation gap of 1.3%. This is small relative to the
+pilot's wind-error estimate, and the selected weight performed poorly on the
+evaluation dates. Stage 6 uses a heuristic that favours the smaller weight when
+validation errors are close. Its margin comes from one wind pilot and is not a
+power calculation for each field, density, and penalty.
 
 That is the robust finding. The *shape* of the density interaction is not clean and
 should not be claimed: damage at lambda = 1e-4 costs 5% at N=108, 62% at N=27 and
@@ -585,15 +580,11 @@ retains a constant component. **The weak form sees the element-mean part of the
 residual through one direction out of four**, where the averaged rung sees nothing
 else and the strong form sees it at every collocation point.
 
-The 0.251x is itself the evidence. Blindness would put the weak loss near zero on a
-residual this smooth; a quarter of the strong loss is what strong attenuation looks
-like, not what absence looks like.
-
-That yields a testable prediction. Stage 4 showed the strong form is actively *hurt*
-by a constraint carrying a 30% model-error floor. If that model error is largely
-smooth and systematic, the weak form barely registers it — and should therefore be damaged
-less, showing up as a broader lambda plateau and gentler degradation at large lambda.
-That is H3-robust, now with a mechanism attached rather than an observation.
+On this analytic field, the weak loss is about a quarter of the strong loss under
+the implemented normalizations. This is consistent with attenuation of the
+element-mean residual. The losses have different scales and weight different
+residual components, so the ratio alone cannot establish which components explain
+the validation error curves.
 
 Production quadrature stays at `n_quad = 3` (144 points), shared with Stage 4 so the
 only difference between rungs is the projection. Residual IBP-vs-direct disagreement
@@ -602,25 +593,28 @@ network — both far below the effect sizes being measured.
 
 ## Stage 6 results — the falsification controls
 
-Nine constraints in three families, so that any effect is attributable:
+Nine constraints grouped by the terms they retain:
 
 | family | constraints | what it isolates |
 |---|---|---|
 | no coupling | generic smoothness | a prior with no physics in it |
-| wrong coupling | f flipped, no Coriolis | physics structure, wrong content |
-| right coupling | correct, gamma variants, no advection | the model Stage 2 measured |
+| wrong coupling | f flipped, no Coriolis | reverses or removes the Coriolis term |
+| right coupling | correct, gamma variants, no advection | retains the nominal Coriolis term |
 
-Comparing only correct-vs-smoothness would conflate two things, because the momentum
-residual differs from a smoothness penalty in **two** ways at once: it contains
-derivatives, and it couples u, v and P. The flipped-f arm supplies the missing rung.
+The family labels are shorthand used in the saved tables and figures. All
+momentum variants retain a geopotential gradient and some wind dependence. The
+Coriolis controls test sensitivity to the balance terms. The smoothness penalty
+uses separate spatial gradients for each output, while both neural models still
+share a trunk across outputs.
 
-### The physics floor — validity in field units (Fix 2)
+### Dense-fit wind diagnostic
 
-Fit the **dense** reference field under each constraint at high lambda and measure how
-far it pulls the truth. Same units as the y-axis, so the money plot becomes
-error-against-error rather than error-against-a-proxy.
+Fit the dense reference fields under each constraint at `lambda = 1` and report
+dimensionless vector wind RMSE. This diagnostic depends on the loss scaling,
+weight, architecture and optimizer. It measures distortion under this setup
+and does not estimate an irreducible error or a geopotential error floor.
 
-| constraint | family | floor (lambda=1) | closure residual |
+| constraint | family | wind RMSE (lambda=1) | closure residual |
 |---|---|---|---|
 | *(unconstrained)* | — | **0.0061** | — |
 | correct | right coupling | 0.0619 | 29.9% |
@@ -633,29 +627,12 @@ error-against-error rather than error-against-a-proxy.
 | f sign flipped | wrong coupling | 0.1995 | 178.2% |
 | smoothness | no coupling | **0.2197** | — |
 
-**Gate 6: flipped-f floor is 3.22x the correct-physics floor. PASS.** The validity
-axis measures validity.
-
-Three things this establishes.
-
-**1. The unconstrained dense fit is 0.0061, and correct physics is 0.0619.** Even
-with an observation at every grid point, imposing the correct reduced model degrades
-the field tenfold. That is Stage 2's 30% closure residual expressed in the units the
-project actually scores in, and it is the cleanest statement of the model-error floor
-anywhere in this work.
-
-**2. The three families separate, and generic smoothness is the WORST constraint of
-all** (0.2197) — a worse description of the field than even flipped-f physics. This
-sharpens H2b considerably. If smoothness nonetheless matches the physics constraints
-in reconstruction, that is now strong evidence the benefit is regularisation rather
-than fidelity, because the smoothness prior is demonstrably further from the truth.
-
-**3. Closure residual and physics floor agree only at Spearman 0.881.** They disagree
-on real orderings: closure ranks `no advection` best, the floor ranks `correct` best;
-closure ranks `gamma = 0` better than `no Coriolis`, the floor reverses them. This is
-precisely the directional-error problem Fix 2 was introduced for — a scalar residual
-summary cannot see which *direction* a constraint displaces the solution, and the
-damage depends on direction. **The floor governs**, because it is in y-axis units.
+At this weight, the nominal penalty raised wind RMSE from 0.0061 to 0.0619, and
+the flipped-Coriolis run had 3.22 times the nominal run's error. Closure residual
+and dense-fit wind RMSE had a Spearman rank correlation of 0.881 across the eight
+momentum variants, with different rankings for some variants. The dense-fit
+result for smoothness describes the strength of that penalty at this numerical
+weight. Stage 7 evaluates how useful each penalty was for sparse interpolation.
 
 ## Stage 7 — the power pilot
 
@@ -701,9 +678,10 @@ results look like findings.
 15.3x tighter, for free. v5.1 called this "the largest free variance reduction
 available"; it is, and this quantifies it.
 
-### What the design can detect
+### Pilot sensitivity estimate
 
-Clustering on snapshots — the honest axis — at 80% power and alpha = 0.05:
+Approximate minimum detectable difference for the pilot's vector-wind comparison
+at 80% power and alpha = 0.05:
 
 | snapshots | minimum detectable effect |
 |---|---|
@@ -711,10 +689,10 @@ Clustering on snapshots — the honest axis — at 80% power and alpha = 0.05:
 | **28 (current test set)** | **2.55%** |
 | 56 | 1.80% |
 
-Detecting a 2% effect would need 46 snapshots; only 40 exist and 28 are test. So the
-design is powered for effects of roughly **2.5% and larger**, and that is the number
-any null must be stated against. The realisation-clustered SD would have claimed
-0.64% — anti-conservative by **4.7x**, and must not be reported.
+Extrapolating this pilot to a 2% effect gives about 46 snapshots under the same
+variance assumptions. The 2.55% estimate applies to the pilot's comparison. It
+does not establish power for other densities, geopotential, or differences
+between two selected penalty variants.
 
 Realisations are heavily over-provisioned: 9 would suffice for a 1% effect against
 realisation noise, against the 20 currently used. **Halving realisations to 10 and
@@ -727,10 +705,11 @@ Mean paired difference (PINN - MLP) = **+0.00013**, CI [-0.00104, +0.00200]. A c
 null at lambda = 1e-6 — as it should be, since that lambda is effectively no physics.
 The pilot was measuring variance, not effect, and it did.
 
-## Stage 5 sweep — the mechanism ladder resolved
+## Stage 5 sweep — strong, averaged, and weak penalties
 
-Three rungs, identical trunk, identical budget, identical collocation points. Only
-the projection differs.
+The three rungs share the network trunk, training budget, and collocation points.
+They use different penalty functionals. The table reports validation vector
+wind RMSE.
 
 | N | rung | 1e-6 | 1e-5 | 1e-4 | 1e-3 | 1e-2 | 1e-1 | best | max/best |
 |---|---|---|---|---|---|---|---|---|---|
@@ -744,29 +723,19 @@ the projection differs.
 | 7 | averaged | 0.2948 | 0.2960 | 0.3797 | 0.4206 | 0.4363 | 0.4442 | 0.2948 | 1.51x |
 | 7 | **weak** | 0.3162 | 0.2798 | 0.3183 | 0.3928 | 0.4179 | 0.4473 | 0.2798 | 1.60x |
 
-**At their optima the three rungs are indistinguishable** — spread of 0.4–3%, at or
-below the 2.55% the pilot says this design can detect. H3-null holds for mean
-performance.
-
-**Away from the optimum they are not.** At lambda = 1e-1 the weak form is 49% better
-than strong at N=108 (0.0737 vs 0.1438), 29% better at N=27, 12% at N=7 — effects far
-above the detection threshold. The weak form is substantially less damaged by a
-constraint carrying a 30% model-error floor, at every lambda above the optimum.
-
-**This supports H3-robust with the mechanism predicted from Gate 5**, and the
-three-rung ladder attributes it: the averaged rung sits consistently *between* strong
-and weak. Averaging alone recovers only part of the benefit, so **the mechanism is the
-projection, not the integration.** Three of the four test functions per element
-integrate to zero, so the weak form barely registers the element-mean component of
-the residual — which is exactly where a smooth, systematic model error lives.
+The best validation errors on the grid were close. At the largest numerical
+weight, `lambda = 1e-1`, the weak penalty gave lower validation error than the
+strong penalty at each density. At N=108 the errors were 0.0737 and 0.1438,
+respectively. A shared numerical weight does not equalize the strength of
+different penalty functionals. A scale-matched comparison and an independent
+evaluation would test whether the choice of projection improves robustness to
+misspecification.
 
 ### A metric correction
 
-Plateau width (count of lambda within 5% of the best) shows 2–3 of 6 for every rung
-and reports no difference. It is a threshold count on a curve and discretises away a
-real effect. **The degradation ratio, or the error at matched lambda, is the right
-statistic**; the plateau count should not be used to test H3-robust. Reported here
-because the earlier draft used it and it was the wrong choice.
+Plateau width counts the sampled weights within 5% of the best validation error.
+The widths were two or three of six for all rungs. The full curves show how
+validation error varied over the chosen weight grid.
 
 ## Stage 6 sweep — nine constraints, three densities, one ladder
 
@@ -811,69 +780,68 @@ they move the *geopotential* most.
 
 ## Stage 7 — the final analysis
 
-Reported on the **28 held-out snapshots**, 95% CI from a snapshot-clustered paired
-bootstrap (10,000 resamples). Snapshots are the cluster because the pilot measured
-them at 88.5% of total variance against 2.1% for realisations.
+Reported on the **28 snapshots excluded from Stage 6 weight selection**. The
+drag coefficient and scales used all 40 snapshots. The Stage 7 pilot used the
+28 evaluation dates and informed the final design, so this split is not an
+independent replication. The 95% intervals are pointwise, conditional on the
+evaluated layouts, and use 10,000 paired bootstrap resamples of snapshots.
+The intervals use the observed baseline mean as their denominator.
 
 Skill is scored on four channels: wind over all grid points, wind interior to the
 convex hull of the sampled stations, wind exterior to it, and the geopotential
 anomaly.
 
-### N = 27 — the two fields disagree
+### N = 27 with wind-based weight selection
 
 MLP baselines: wind (interior) 0.0633, geopotential 0.0551.
 
-| constraint | family | floor | wind interior | geopotential |
+| constraint | family | dense-fit wind RMSE | wind interior | geopotential |
 |---|---|---|---|---|
-| smoothness | no coupling | 0.2197 | **+9.29** [+4.55, +15.20] | +2.94 [−1.17, +7.77] |
-| gamma = 3x | right | 0.1187 | **+2.22** [+0.57, +4.68] | **+3.47** [+0.84, +6.37] |
-| gamma = 2x | right | 0.0794 | **+2.02** [+0.60, +4.49] | **+3.54** [+1.08, +6.31] |
-| no Coriolis | wrong | 0.1111 | **+1.41** [+0.39, +2.58] | +2.44 [−0.23, +5.80] |
-| correct | right | 0.0619 | +1.24 [−0.81, +4.12] | **+2.83** [+0.34, +5.53] |
-| gamma = 0.5x | right | 0.0676 | +0.72 [−1.79, +3.70] | +2.17 [−0.49, +5.05] |
-| no advection | right | 0.0659 | +0.19 [−1.50, +1.40] | **+6.14** [+1.87, +12.13] |
-| gamma = 0 | right | 0.1236 | +0.06 [−3.17, +3.01] | +1.32 [−1.79, +4.55] |
-| f sign flipped | wrong | 0.1995 | −2.10 [−5.40, +0.58] | −0.56 [−4.96, +4.46] |
+| smoothness | no coupling | 0.2197 | **+9.29** [+4.51, +15.24] | +2.94 [−1.29, +7.82] |
+| gamma = 3x | right | 0.1187 | **+2.22** [+0.56, +4.68] | **+3.47** [+0.88, +6.37] |
+| gamma = 2x | right | 0.0794 | **+2.02** [+0.58, +4.47] | **+3.54** [+1.13, +6.24] |
+| no Coriolis | wrong | 0.1111 | **+1.42** [+0.39, +2.58] | +2.44 [−0.25, +5.81] |
+| correct | right | 0.0619 | +1.24 [−0.82, +4.08] | **+2.83** [+0.35, +5.52] |
+| gamma = 0.5x | right | 0.0676 | +0.72 [−1.87, +3.69] | +2.17 [−0.48, +5.03] |
+| no advection | right | 0.0659 | +0.18 [−1.50, +1.40] | **+6.14** [+1.85, +12.37] |
+| gamma = 0 | right | 0.1236 | +0.07 [−3.30, +3.08] | +1.32 [−1.80, +4.55] |
+| f sign flipped | wrong | 0.1995 | −2.10 [−5.42, +0.56] | −0.56 [−4.99, +4.46] |
 
-Bold = clears zero. On **wind**, the largest gain by a factor of four belongs to the
-arm with no physics in it, and correct physics does not clear zero. On
-**geopotential** the ordering inverts: four physics constraints clear zero and
-smoothness does not.
+Bold values have pointwise intervals that exclude zero relative to the MLP.
+Smoothness had the largest gain against the MLP for interior wind. For
+geopotential, the nominal momentum and smoothness penalties had nearly identical
+point estimates. An exploratory direct comparison estimated a 0.12% increase in
+error for the nominal penalty relative to smoothness, with a paired interval
+from 4.74% lower to 5.52% higher.
 
-![field dependence](outputs/figures/stage7_field_dependence.png)
+![Wind and geopotential interpolation results at 27 sites](outputs/figures/stage7_field_dependence.png)
 
-**What this does not show.** It does not show that smoothness *fails* on geopotential.
-Its point estimate (+2.94%) is essentially identical to correct physics (+2.83%); what
-differs is precision, not magnitude. Reading significance as effect size is the error
-this project has flagged repeatedly, and it applies here too. The defensible claims
-are that the best geopotential constraint is a physics one at roughly double
-smoothness, that four physics arms clear zero on geopotential where none but a wrong
-one does on wind, and that the ranking depends on the field.
+### N = 7 at a common numerical weight
 
-### N = 7 at matched λ — the families separate completely
+Wind-based selection gave negligible geopotential gains for most variants at
+N=7. The double-drag variant selected `lambda = 1e-3` and gained 12.7% relative
+to the MLP. The table reports every variant at that common numerical weight,
+which can impose different effective strengths across penalties.
 
-The tuned-λ reading is empty at N = 7 (selection sits at the grid edge and every arm
-ties the MLP to three decimal places). The common-λ reading, pre-specified by v5.1
-Fix 1, is where the result lives. λ = 1e-3, geopotential:
-
-| constraint | family | floor | skill gain | |
+| constraint | family | dense-fit wind RMSE | skill gain | pointwise interval |
 |---|---|---|---|---|
-| no advection | right coupling | 0.0659 | **+18.6%** [+7.4, +34.7] | sig |
-| gamma = 2x | right coupling | 0.0794 | **+12.7%** [+6.1, +20.6] | sig |
-| correct | right coupling | 0.0619 | **+10.2%** [+4.5, +17.4] | sig |
-| gamma = 0.5x | right coupling | 0.0676 | **+7.1%** [+1.4, +14.3] | sig |
-| gamma = 3x | right coupling | 0.1187 | +6.9% [−1.7, +15.8] | |
-| gamma = 0 | right coupling | 0.1236 | +2.4% [−3.5, +9.3] | |
-| smoothness | no coupling | 0.2197 | −6.4% [−13.0, +0.8] | |
-| no Coriolis | wrong coupling | 0.1111 | **−25.0%** [−37.9, −12.1] | sig |
-| f sign flipped | wrong coupling | 0.1995 | **−105.4%** [−149.4, −66.0] | sig |
+| no advection | right coupling | 0.0659 | **+18.6%** [+7.4%, +34.7%] | excludes zero |
+| gamma = 2x | right coupling | 0.0794 | **+12.7%** [+6.1%, +20.6%] | excludes zero |
+| correct | right coupling | 0.0619 | **+10.2%** [+4.5%, +17.4%] | excludes zero |
+| gamma = 0.5x | right coupling | 0.0676 | **+7.1%** [+1.4%, +14.3%] | excludes zero |
+| gamma = 3x | right coupling | 0.1187 | +6.9% [−1.7%, +15.8%] | |
+| gamma = 0 | right coupling | 0.1236 | +2.4% [−3.5%, +9.3%] | |
+| smoothness | no coupling | 0.2197 | −6.4% [−13.0%, +0.8%] | |
+| no Coriolis | wrong coupling | 0.1111 | **−25.0%** [−37.9%, −12.1%] | excludes zero |
+| f sign flipped | wrong coupling | 0.1995 | **−105.4%** [−149.4%, −66.0%] | excludes zero |
 
-Four of five right-coupling arms significantly improve the inferred field; both
-wrong-coupling arms significantly wreck it; the no-coupling arm does neither. On wind
-over the same runs nothing clears zero except flipped-`f` doing harm
-(−40.7% [−76.6, −11.9]).
+Four of the six variants that retain nominal Coriolis had positive geopotential
+gains with pointwise intervals excluding zero. The two Coriolis controls had
+higher error. These comparisons are against the MLP and do not isolate
+cross-variable information transfer from changes in regularization.
 
-This is the project's answer to RQ1. Skill gain on geopotential against physics floor:
+Spearman rank correlations between geopotential gain and the dense-fit wind
+diagnostic:
 
 | density | tuned λ | matched λ = 1e-3 |
 |---|---|---|
@@ -881,9 +849,38 @@ This is the project's answer to RQ1. Skill gain on geopotential against physics 
 | 27 | −0.38 (p = 0.31) | **−0.83 (p = 0.005)** |
 | 7 | −0.48 (p = 0.19) | **−0.78 (p = 0.013)** |
 
-Spearman ρ over the nine arms. **The dose–response exists, is significant at the two
-sparse densities, and is invisible under tuned λ** — which is the strongest possible
-vindication of requiring the fixed-λ reading alongside the tuned one.
+These are descriptive correlations across nine deliberately chosen penalties
+evaluated on shared cases. The nominal p-values in parentheses give context for
+the rank statistic. The ordering at a fixed weight is specific to this matrix.
+
+### Classical baseline on the same cases
+
+An exploratory analysis fit ordinary kriging separately to each of the three
+fields using the 12 validation snapshots, then evaluated it on the same three
+layouts and 28 dates as the saved Stage 6 neural errors. Each entry averages
+per-snapshot dimensionless RMSE over those cases. Stage 3's reported numbers use
+a different aggregation and more layouts. The original
+[kriging code](src/vpinn/baselines.py) was used for this comparison.
+
+| Sites | Target | Ordinary kriging | Neural arm | Neural error |
+|---|---|---:|---|---:|
+| 27 | geopotential anomaly | 0.02992 | nominal momentum, wind-tuned | 0.05354 |
+| 27 | interior wind | 0.05540 | smoothness, wind-tuned | 0.05745 |
+| 7 | geopotential anomaly | 0.14206 | no horizontal advection, fixed weight | 0.12346 |
+
+At seven sites the fixed-weight variant's error was 13.1% lower than
+kriging's. A paired bootstrap resampling the 28 dates gave a pointwise 95%
+interval of 3.5% to 21.2% lower, using 30,000 draws and recomputing the ratio
+of means in each draw. This checks one exploratory setting against a univariate
+statistical baseline. A new region or season and a multivariate statistical
+baseline would test how well that result transfers.
+
+[Moreno Soto et al. (2024)](https://ore.eu/article/view/622) also used PINNs to
+reconstruct wind and pressure, with evaluation at withheld weather stations.
+[Lorenc (1981)](https://doi.org/10.1175/1520-0493%281981%29109%3C0701%3AAGTDMS%3E2.0.CO%3B2)
+describes multivariate statistical interpolation of wind and geopotential
+height. The present experiment uses simulated observations to compare penalty
+variants under matched neural architectures.
 
 ### The confound, disclosed
 
@@ -893,8 +890,9 @@ interior/exterior split uninterpretable:
 * the constraint is imposed only on interior elements — the outer ring is masked, so
   a weak form cannot win by quietly declining to impose physics where the model is
   worst. On a 6×6 grid this leaves physics on **44% of the domain**;
-* skill is split on the convex hull of the sampled stations, because outside the hull
-  kriging reverts to its mean while a constraint can still propagate structure.
+* skill is split on the convex hull of the sampled stations to distinguish
+  interpolation from extrapolation. Kriging predictions can approach an estimated
+  mean at large distances, depending on the covariance and layout.
 
 Measured overlap (`scripts/stage7_confound.py`):
 
@@ -906,10 +904,9 @@ Measured overlap (`scripts/stage7_confound.py`):
 
 The exterior is, by construction, largely the region the constraint was excluded
 from, so it cannot answer where physics helps. The `wind_exterior` channel is
-reported in full and **not interpreted**. v5.1 predicted the benefit would be largest
-on the exterior; that half of H2-alt is untestable in this design, and only the
-cross-variable half survives. Fixing it needs finer elements so that a one-element
-mask is a thin strip: 6×6 leaves 44% imposed, 14×14 would leave ~73%.
+reported in full. The enclosure and the penalty mask would need to vary
+independently to compare where the penalty helps. A finer element grid would
+reduce the width of the masked strip.
 
 ### What was measured and what it cost
 
@@ -918,11 +915,11 @@ mask is a thin strip: 6×6 leaves 44% imposed, 14×14 would leave ~73%.
 | domain | central Iowa, 40–43 N, 95.5–91 W, 375 × 334 km |
 | level | 925 hPa (chosen by the Stage 2 atlas, not assumed) |
 | snapshots | 40 pre-registered cool-season, 21 UTC; 12 validation / 28 test |
-| observations | GHCNh stations, density ladder 108 / 27 / 7 |
+| observations | simulated ERA5 wind and geopotential at GHCNh coordinates, density ladder 108 / 27 / 7 |
 | constraints | 9, in 3 families, on a measured validity axis |
 | runs | 111 (Stage 6) + pilot + floor |
 | compute | ~3.5 GPU-hours total |
-| detectable effect | ~2.5% of baseline at 28 snapshots, 80% power |
+| pilot sensitivity | ~2.5% of baseline at 28 snapshots and 80% power for the pilot's wind comparison |
 
 ## What the design got wrong
 
@@ -937,9 +934,9 @@ by re-reading my own output.
 | 3 | **Weight-decay grid stopped at 1e-4**, far too weak to stop a 10k-step fit interpolating 7 points | Selection returned ~0 at every density | Overfitting at exactly the sparse densities the project is about |
 | 4 | **Gate 1e was vacuous** — compared a float32 round-trip on data ERA5 already stores as float32, and returned exactly zero | The number was *too* clean | Replaced with a loss-conditioning measurement (raw imbalance 6.2e8× → 1.01×) |
 | 5 | **Gate 0's expected band was marine.** 0.55–0.85 is a smooth-surface figure; ERA5's own z0 = 0.22 m over Iowa cropland predicts 0.41 | Gate 0 failed at 0.30 | Also moved the synoptic hour from 12 UTC (06:00 local, the most stable hour) to 21 UTC, and replaced component-wise correlation — confounded by rotation — with a rotation-aware Ekman fit |
-| 6 | **Plateau width used to test H3-robust.** A threshold count on a curve discretised away a real 49% effect | Both forms reported 2–3 of 6 and "no difference" | The degradation ratio, or error at matched λ, is the right statistic |
-| 7 | **λ selected on noise.** At N=7 Stage 4 chose λ=1e-5 over 1e-6 on a 1.3% validation gap when the pilot says a 12-snapshot split resolves ~3.9% — and it cost 35% on test | Only visible because the test number was checked against the curve | Hyperparameter selection needs its own power check. Fixed by `metrics.select_lambda`: among all λ within the resolvable margin of the best, take the smallest |
-| 8 | **First Stage 6 sweep discarded the hull split and the geopotential**, aggregating over all grid points and keeping only wind | Found when writing up | The headline was wrong: "the only constraint that helped had no physics in it" is true of wind and false of geopotential. Rerun as `stage6_sweep_hull.py` |
+| 6 | **Plateau width used to compare sensitivity to λ.** Both forms reported 2–3 of 6 | The full curves showed differences at higher weights | The curves describe numerical-weight sensitivity. Equal nominal weights can apply unequal regularization. |
+| 7 | **Small validation gap at N=7.** Stage 4 chose λ=1e-5 over 1e-6 on a 1.3% gap | The selected run had 35% higher evaluation wind error than the MLP | Stage 6 added a heuristic in `metrics.select_lambda` that favours smaller weights when validation errors are close. |
+| 8 | **First Stage 6 sweep retained only full-grid wind error** | Found when writing up | The revised sweep records wind by region and geopotential anomaly over the full grid. |
 | 9 | **Reported gains averaged over all 40 snapshots**, including the 12 that selected λ | Found while updating this file | Shift is under one point on every arm and flips no conclusion at N=27, but the split was pre-registered and is now respected |
 
 Two of the frozen methodology's own pre-registered rules were overturned by its data,
